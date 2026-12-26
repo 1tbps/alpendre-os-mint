@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Alpendre OS: cedilha
+Exec=/usr/lib/alpendre/cedilha
+OnlyShowIn=X-Cinnamon;
+NoDisplay=true

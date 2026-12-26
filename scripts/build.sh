@@ -1,26 +1,26 @@
 #!/usr/bin/env bash
-# Gera a ISO do Doors OS base Mint a partir da ISO oficial do Linux Mint Cinnamon: abre a ISO, aplica o
-# Doors no sistema dela e fecha uma ISO nova, com o mesmo boot (BIOS e UEFI) e os mesmos shim e GRUB
+# Gera a ISO do Alpendre OS base Mint a partir da ISO oficial do Linux Mint Cinnamon: abre a ISO, aplica o
+# Alpendre no sistema dela e fecha uma ISO nova, com o mesmo boot (BIOS e UEFI) e os mesmos shim e GRUB
 # assinados. Roda DENTRO do container de build (scripts/builder.sh, ou o GitHub Actions).
 #
 #   scripts/build.sh [edição]   edição = uma pasta de config/edicoes (padrão: cinnamon)
 #
-#   /doors/repo   este repositório
-#   /doors/build  pasta de trabalho (apagada a cada build)
-#   /doors/isos   onde a ISO fica pronta; a ISO do Mint fica guardada em /doors/isos/base
-# DOORS_MINT_ISO=<arquivo>  usa uma ISO do Mint já baixada (o sha256 é conferido do mesmo jeito)
-# DOORS_DEBS_EXTRA=<pasta>  .deb do doors-componentes ainda não publicados (entram por cima dos do APT)
+#   /alpendre/repo   este repositório
+#   /alpendre/build  pasta de trabalho (apagada a cada build)
+#   /alpendre/isos   onde a ISO fica pronta; a ISO do Mint fica guardada em /alpendre/isos/base
+# ALPENDRE_MINT_ISO=<arquivo>  usa uma ISO do Mint já baixada (o sha256 é conferido do mesmo jeito)
+# ALPENDRE_DEBS_EXTRA=<pasta>  .deb do alpendre-componentes ainda não publicados (entram por cima dos do APT)
 set -euo pipefail
-R=${DOORS_REPO:-/doors/repo}; . "$R/config/doors.env"
-EDICAO=${1:-${DOORS_EDICAO:-cinnamon}}; E=$R/config/edicoes/$EDICAO
+R=${ALPENDRE_REPO:-/alpendre/repo}; . "$R/config/alpendre.env"
+EDICAO=${1:-${ALPENDRE_EDICAO:-cinnamon}}; E=$R/config/edicoes/$EDICAO
 [ -f "$E/edicao.env" ] || { echo "edição desconhecida: $EDICAO (veja config/edicoes)" >&2; exit 1; }
 . "$E/edicao.env"
-W=${DOORS_WORK:-/doors/build}; CH=$W/chroot; IMG=$W/iso; OUT=${DOORS_OUT:-/doors/isos}
-NOME="doors-os-${DOORS_VERSION//\~/-}-mint-$EDICAO-amd64"
-BASE=${DOORS_VERSION%%~*}; DEV=""
-case "$DOORS_VERSION" in *~dev*) DEV=" dev ${DOORS_VERSION##*~dev}" ;; esac
-NOME_BONITO="Doors OS $BASE $DOORS_CODENAME$DEV"        # ex.: Doors OS 27 Arco dev 1
-CDLABEL="DOORS_OS_MINT_${BASE//./}"
+W=${ALPENDRE_WORK:-/alpendre/build}; CH=$W/chroot; IMG=$W/iso; OUT=${ALPENDRE_OUT:-/alpendre/isos}
+NOME="alpendre-os-${ALPENDRE_VERSION//\~/-}-mint-$EDICAO-amd64"
+BASE=${ALPENDRE_VERSION%%~*}; DEV=""
+case "$ALPENDRE_VERSION" in *~dev*) DEV=" dev ${ALPENDRE_VERSION##*~dev}" ;; esac
+NOME_BONITO="Alpendre OS $BASE $ALPENDRE_CODENAME$DEV"        # ex.: Alpendre OS 27 Arco dev 1
+CDLABEL="ALPENDRE_OS_MINT_${BASE//./}"
 
 etapa() { echo; echo "=== $(date +%H:%M:%S) $* ==="; }
 erro() { echo "ERRO: $*" >&2; exit 1; }
@@ -33,12 +33,12 @@ etapa "1. ISO do Linux Mint $MINT_VERSION"
 desmontar
 mkdir -p "$W" "$OUT/base"; find "$W" -mindepth 1 -maxdepth 1 -exec rm -rf {} +   # $W pode ser um volume montado
 mkdir -p "$IMG"
-ORIGEM=${DOORS_MINT_ISO:-$OUT/base/$MINT_ISO}
+ORIGEM=${ALPENDRE_MINT_ISO:-$OUT/base/$MINT_ISO}
 confere() { echo "$MINT_ISO_SHA256  $1" | sha256sum -c - >/dev/null 2>&1; }
 if ! { [ -f "$ORIGEM" ] && confere "$ORIGEM"; }; then
-  [ -z "${DOORS_MINT_ISO:-}" ] || erro "$ORIGEM não é a ISO esperada (sha256 diferente)"
+  [ -z "${ALPENDRE_MINT_ISO:-}" ] || erro "$ORIGEM não é a ISO esperada (sha256 diferente)"
   wget -q --tries=3 -O "$ORIGEM.baixando" "$MINT_ISO_URL"
-  confere "$ORIGEM.baixando" || erro "a ISO baixada não confere com o sha256 de config/doors.env"
+  confere "$ORIGEM.baixando" || erro "a ISO baixada não confere com o sha256 de config/alpendre.env"
   mv "$ORIGEM.baixando" "$ORIGEM"
 fi
 xorriso -osirrox on -indev "$ORIGEM" -extract / "$IMG" 2>&1 | tail -3
@@ -59,7 +59,7 @@ printf '#!/bin/sh\nexit 101\n' > "$CH/usr/sbin/policy-rc.d"; chmod +x "$CH/usr/s
 etapa "2. Repositórios extras (Sublime, Chrome)"
 cp -r --preserve=mode,timestamps,links "$R/config/includes/etc/apt/." "$CH/etc/apt/"
 mkdir -p "$CH/etc/apt/keyrings" "$CH/usr/share/keyrings"
-# Cada chave só entra se for a esperada (as mesmas dos outros Doors)
+# Cada chave só entra se for a esperada (as mesmas dos outros Alpendre)
 chave() {  # chave URL DESTINO IMPRESSAO-DIGITAL...
   local t; t=$(mktemp); wget -qO "$t" "$1"
   local tem; tem=$(gpg --show-keys --with-colons "$t" | awk -F: '/^pub/ { p = 1 } /^fpr/ && p { print $10; p = 0 }' | sort | tr '\n' ' ')
@@ -91,27 +91,27 @@ fi
 # shellcheck disable=SC2046
 instalar $(lista "$R/config/pacotes/apps.list" "$E/pacotes.list" "$R/config/pacotes/corporativo.list")
 rm -f "$CH/etc/apt/sources.list.d/google-chrome.list"   # o Chrome cria o próprio arquivo; fica só o nosso
-deb=$("$R/scripts/empacotar-release.sh" "$CH/tmp/doors-debs")
-no_chroot dpkg -i "/tmp/doors-debs/$(basename "$deb")"
+deb=$("$R/scripts/empacotar-release.sh" "$CH/tmp/alpendre-debs")
+no_chroot dpkg -i "/tmp/alpendre-debs/$(basename "$deb")"
 no_chroot apt-get update
-if [ -n "${DOORS_DEBS_EXTRA:-}" ]; then
-  mkdir -p "$CH/tmp/doors-extra"; cp "$DOORS_DEBS_EXTRA"/*.deb "$CH/tmp/doors-extra/"
-  no_chroot sh -c 'apt-get install -y --no-install-recommends --allow-downgrades /tmp/doors-extra/*.deb'
+if [ -n "${ALPENDRE_DEBS_EXTRA:-}" ]; then
+  mkdir -p "$CH/tmp/alpendre-extra"; cp "$ALPENDRE_DEBS_EXTRA"/*.deb "$CH/tmp/alpendre-extra/"
+  no_chroot sh -c 'apt-get install -y --no-install-recommends --allow-downgrades /tmp/alpendre-extra/*.deb'
 else
-  no_chroot apt-cache show doors-digitacao >/dev/null 2>&1 \
-    || erro "a pasta $DOORS_APT_SUITE ainda não existe no doors-os-apt (rode Actions > Publicar doors-release)"
+  no_chroot apt-cache show alpendre-digitacao >/dev/null 2>&1 \
+    || erro "a pasta $ALPENDRE_APT_SUITE ainda não existe no alpendre-os-apt (rode Actions > Publicar alpendre-release)"
 fi
 # shellcheck disable=SC2046
-instalar $(lista "$R/config/pacotes/doors.list" "$E/doors.list")
+instalar $(lista "$R/config/pacotes/alpendre.list" "$E/alpendre.list")
 # Cópia do Digitação e do Corporativo, para o "Programas opcionais" funcionar sem internet
-mkdir -p "$CH/var/lib/doors/pacotes"
-for p in doors-digitacao doors-corporativo; do
-  if ls "$CH"/tmp/doors-extra/"$p"_*.deb >/dev/null 2>&1; then cp "$CH"/tmp/doors-extra/"$p"_*.deb "$CH/var/lib/doors/pacotes/"
-  else no_chroot sh -c "cd /var/lib/doors/pacotes && apt-get download $p"; fi
+mkdir -p "$CH/var/lib/alpendre/pacotes"
+for p in alpendre-digitacao alpendre-corporativo; do
+  if ls "$CH"/tmp/alpendre-extra/"$p"_*.deb >/dev/null 2>&1; then cp "$CH"/tmp/alpendre-extra/"$p"_*.deb "$CH/var/lib/alpendre/pacotes/"
+  else no_chroot sh -c "cd /var/lib/alpendre/pacotes && apt-get download $p"; fi
 done
-rm -rf "$CH/tmp/doors-debs" "$CH/tmp/doors-extra"
+rm -rf "$CH/tmp/alpendre-debs" "$CH/tmp/alpendre-extra"
 
-etapa "4. Arquivos do Doors (depois dos pacotes, para valerem os nossos)"
+etapa "4. Arquivos do Alpendre (depois dos pacotes, para valerem os nossos)"
 cp -r --preserve=mode,timestamps,links "$R/config/includes/." "$CH/"
 if [ -d "$E/includes" ]; then cp -r --preserve=mode,timestamps,links "$E/includes/." "$CH/"; fi
 # nada do sistema pode ficar com outro dono (o sudo se recusa a funcionar)
@@ -142,11 +142,11 @@ rm -f "$CH/etc/resolv.conf"
 if [ -e "$W/resolv.conf.original" ] || [ -L "$W/resolv.conf.original" ]; then mv "$W/resolv.conf.original" "$CH/etc/resolv.conf"; fi
 desmontar; trap - EXIT
 
-# o que sai do sistema instalado (instalador, casper...): a lista do Mint, sem nada que o Doors usa
+# o que sai do sistema instalado (instalador, casper...): a lista do Mint, sem nada que o Alpendre usa
 REMOVE=$IMG/casper/filesystem.manifest-remove
 [ -f "$REMOVE" ] || erro "a ISO não tem o filesystem.manifest-remove"
 usados=$(LC_ALL=C comm -12 \
-  <(lista "$R"/config/pacotes/{apps,corporativo,doors}.list "$E/pacotes.list" "$E/doors.list" | LC_ALL=C sort -u) \
+  <(lista "$R"/config/pacotes/{apps,corporativo,alpendre}.list "$E/pacotes.list" "$E/alpendre.list" | LC_ALL=C sort -u) \
   <(awk '{ print $1 }' "$REMOVE" | LC_ALL=C sort -u))
 # shellcheck disable=SC2086
 [ -z "$usados" ] || erro "o instalador removeria do sistema instalado: $(echo $usados)"
@@ -167,34 +167,34 @@ sed -i -E \
   -e "s/OEM install \(for manufacturers\)/Instalação OEM (para fabricantes)/" \
   -e "s/Boot from next volume/Iniciar pelo próximo disco/; s/UEFI Firmware Settings/Configurações do firmware (UEFI)/" \
   -e "s/menu label Hardware Detection$/menu label Detecção de hardware/; s/Boot from local drive/Iniciar pelo disco do computador/; s/Memory test/Teste de memória/" \
-  -e 's/--class linuxmint/--class doors/' \
-  -e '/^menuentry .*modo de compatibilidade/{/--class/!s/ \{$/ --class doors {/}' \
+  -e 's/--class linuxmint/--class alpendre/' \
+  -e '/^menuentry .*modo de compatibilidade/{/--class/!s/ \{$/ --class alpendre {/}' \
   -e '/^menuentry .*\(UEFI\)/{/--class/!s/ \{$/ --class efi {/}; /^menuentry .*Teste de memória/{/--class/!s/ \{$/ --class memtest {/}' \
-  -e "s/username=mint\b/username=doorsos/g; s/hostname=mint\b/hostname=doors-ao-vivo/g" \
+  -e "s/username=mint\b/username=alpendreos/g; s/hostname=mint\b/hostname=alpendre-ao-vivo/g" \
   "${MENUS[@]}"
 # o isolinux (BIOS) não mostra UTF-8: os textos dele ficam sem acento
 sed -i -e 's/ã/a/g; s/ç/c/g; s/õ/o/g; s/ó/o/g; s/é/e/g; s/í/i/g; s/á/a/g' "$IMG"/isolinux/*.cfg
-# fundo do Doors no lugar do que tem o logo do Mint, e margem menor: com a do Mint os nomes, mais
+# fundo do Alpendre no lugar do que tem o logo do Mint, e margem menor: com a do Mint os nomes, mais
 # compridos em português, saíam cortados
 cp "$R/config/boot/isolinux/splash.png" "$IMG/isolinux/splash.png"
 grep -q '^MENU MARGIN 15$' "$IMG/isolinux/live.cfg" || erro "o menu da BIOS (isolinux/live.cfg) mudou"
 sed -i 's/^MENU MARGIN 15$/MENU MARGIN 10\nMENU TABMSG Tecle [Tab] para editar as opcoes\nMENU AUTOBOOT Inicio automatico em # segundo{,s}.../' \
   "$IMG/isolinux/live.cfg"
 if grep -HnE 'Linux Mint|username=mint' "${MENUS[@]}"; then erro "sobrou o nome do Mint no menu do pendrive"; fi
-grep -q 'username=doorsos' "${MENUS[@]}" || erro "o menu do pendrive não define o usuário doorsos"
-# tema do Doors no menu UEFI (o GRUB assinado já lê PNG e JPEG)
-if [ -d "$CH/usr/share/grub/themes/doors" ]; then
-  mkdir -p "$IMG/boot/grub/themes"; cp -r "$CH/usr/share/grub/themes/doors" "$IMG/boot/grub/themes/"
+grep -q 'username=alpendreos' "${MENUS[@]}" || erro "o menu do pendrive não define o usuário alpendreos"
+# tema do Alpendre no menu UEFI (o GRUB assinado já lê PNG e JPEG)
+if [ -d "$CH/usr/share/grub/themes/alpendre" ]; then
+  mkdir -p "$IMG/boot/grub/themes"; cp -r "$CH/usr/share/grub/themes/alpendre" "$IMG/boot/grub/themes/"
   cat > "$W/tema.cfg" <<'G'
-if [ -e /boot/grub/themes/doors/theme.txt ]; then
+if [ -e /boot/grub/themes/alpendre/theme.txt ]; then
   # com o Secure Boot o GRUB recusa as fontes ("prohibited by secure boot policy") e usa a embutida
-  if [ "$lockdown" != y ]; then for f in /boot/grub/themes/doors/*.pf2; do loadfont $f; done; fi
+  if [ "$lockdown" != y ]; then for f in /boot/grub/themes/alpendre/*.pf2; do loadfont $f; done; fi
   insmod gfxterm
   insmod jpeg
   insmod png
   set gfxmode=1920x1080,auto
   terminal_output gfxterm
-  set theme=/boot/grub/themes/doors/theme.txt
+  set theme=/boot/grub/themes/alpendre/theme.txt
 fi
 G
   # antes da primeira opção do menu, depois do que o Mint configura

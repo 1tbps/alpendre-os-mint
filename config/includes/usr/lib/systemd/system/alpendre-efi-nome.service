@@ -1,0 +1,12 @@
+[Unit]
+Description=Alpendre OS: nome da entrada de boot na placa-mãe
+ConditionKernelCommandLine=!boot=casper
+ConditionPathExists=!/var/lib/alpendre/efi-nome-pronto
+RequiresMountsFor=/boot/efi
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/alpendre/efi-nome
+
+[Install]
+WantedBy=multi-user.target
