@@ -9,6 +9,11 @@ name: Publicar alpendre-release
 
 on:
   workflow_dispatch:
+    inputs:
+      so_conferir:
+        description: "Só conferir as chaves, sem publicar nada"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,10 +54,27 @@ jobs:
           git config --global user.name "Alpendre OS (Actions)"
           git config --global user.email "noreply@alpendre-os.invalid"
 
+      # o repositório APT é um só: uma chave errada aqui assinaria também o índice das outras distribuições
+      - name: Conferir as chaves
+        env:
+          GIT_SSH_COMMAND: ssh -i ~/.ssh/alpendre_apt -o IdentitiesOnly=yes -o BatchMode=yes
+        run: |
+          certa=$(gpg --show-keys --with-colons packages/alpendre-release/raiz/usr/share/keyrings/alpendre-archive-keyring.pgp | awk -F: '/^fpr/{print $10; exit}')
+          [ -n "$certa" ] && [ "$certa" = "$(cat "$ALPENDRE_CHAVES/impressao-digital")" ] \
+            || { echo "::error::ALPENDRE_APT_CHAVE não é a chave do Alpendre OS ($certa)"; exit 1; }
+          echo teste | GNUPGHOME=$ALPENDRE_CHAVES/gnupg gpg --batch --local-user "$certa" --clearsign >/dev/null \
+            || { echo "::error::ALPENDRE_APT_CHAVE não consegue assinar"; exit 1; }
+          git clone -q --depth 1 git@github.com:1tbps/alpendre-os-apt.git "$RUNNER_TEMP/conferir" \
+            && git -C "$RUNNER_TEMP/conferir" push -q --dry-run origin HEAD:refs/heads/main \
+            || { echo "::error::ALPENDRE_APT_DEPLOY_KEY não grava no alpendre-os-apt"; exit 1; }
+          rm -rf "$RUNNER_TEMP/conferir"
+          echo "As duas chaves estão certas."
+
       - name: Gerar o alpendre-release
         run: scripts/empacotar-release.sh "$RUNNER_TEMP/debs" && ls -lh "$RUNNER_TEMP/debs"
 
       - name: Publicar
+        if: ${{ !inputs.so_conferir }}
         env:
           GIT_SSH_COMMAND: ssh -i ~/.ssh/alpendre_apt -o IdentitiesOnly=yes
           ALPENDRE_APT_GIT: git@github.com:1tbps/alpendre-os-apt.git
