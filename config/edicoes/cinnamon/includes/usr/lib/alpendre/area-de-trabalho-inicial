@@ -13,9 +13,6 @@ done
 # Na sessão ao vivo (pendrive), o atalho do instalador do Mint
 if grep -qw 'boot=casper' /proc/cmdline 2>/dev/null && [ -f /usr/share/applications/debian-installer-launcher.desktop ]; then
   cp /usr/share/applications/debian-installer-launcher.desktop "$dir/instalar-alpendre-os.desktop" && chmod +x "$dir/instalar-alpendre-os.desktop"
-  # e um papel de parede do Alpendre diferente a cada vez que liga pelo pendrive
-  img=$(ls /usr/share/wallpapers/Alpendre*/contents/images/*.jpg 2>/dev/null | shuf -n 1)
-  [ -n "$img" ] && gsettings set org.cinnamon.desktop.background picture-uri "file://$img"
   # e a tela não se tranca sozinha no meio da instalação (o sistema instalado continua trancando)
   gsettings set org.cinnamon.desktop.screensaver lock-enabled false
 fi

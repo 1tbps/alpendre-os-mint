@@ -48,7 +48,7 @@ Visual (23/12/2026; pacote alpendre-cinnamon-tema, do alpendre-componentes)
 - Papéis de parede do Alpendre na lista do Cinnamon, montada a partir do que o alpendre-papeis-de-parede traz: os novos aparecem sozinhos.
 - Tela de login (slick-greeter) com o tema e o fundo do Alpendre e o teclado numérico ligado (numlockx).
 - As frases do instalador citam a área de trabalho (Alpendre OS Cinnamon), não a base; vale para todas as versões (Fernando, 23/12/2026).
-- Sorteio dos papéis de parede, como no Ubuntu e no Debian: um diferente a cada vez que liga pelo pendrive, e em ordem sorteada na apresentação do instalador (hook 0860). A apresentação depende de toda imagem ter o mesmo nome, 5120x2880.jpg (a resolução real; padrão pedido pelo Fernando em 23/12/2026).
+- Papel de parede padrão: Túnel subterrâneo antigo (pedido do Fernando em 26/12/2026), também na tela de login e no pendrive, sem sorteio. Fica no alpendre-cinnamon-tema. Na apresentação do instalador os papéis continuam em ordem sorteada (hook 0860). A apresentação depende de toda imagem ter o mesmo nome, 5120x2880.jpg (a resolução real; padrão pedido pelo Fernando em 23/12/2026).
 - Instalador do Mint com a porta do Alpendre, as cores do Alpendre e a primeira tela em português (no Mint ela é sempre em inglês).
 - Computador, pasta pessoal e lixeira na área de trabalho.
 - Etiqueta no papel de parede: a mesma do COSMIC (conky), agora também no X11. Entra pelos "Programas opcionais".
