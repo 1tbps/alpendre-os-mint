@@ -4,6 +4,21 @@ Alpendre OS com o Cinnamon do Linux Mint, feito a partir da ISO oficial do Linux
 Em desenvolvimento. A ISO de teste (27 Arco dev 1) está na [página de downloads](https://github.com/1tbps/alpendre-os-mint/releases), em duas partes:
 junte com `cat *.iso.parte* > alpendre-os-27-dev1-mint-cinnamon-amd64.iso` e confira com `sha256sum -c *.sha256`.
 
+## Telas
+
+Alpendre OS 27 Arco dev 1, na sessão ao vivo do pendrive (máquina virtual, 1920×1080).
+
+| | |
+|---|---|
+| ![Área de trabalho](docs/telas/02-area-de-trabalho.png) | ![Menu](docs/telas/03-menu.png) |
+| Área de trabalho | Menu |
+| ![Arquivos (Nemo)](docs/telas/04-arquivos.png) | ![Terminal com o fastfetch](docs/telas/05-terminal.png) |
+| Arquivos (Nemo) | Terminal com o fastfetch |
+| ![Instalador](docs/telas/06-instalador.png) | ![Tela de inicialização](docs/telas/01-inicializacao.png) |
+| Instalador | Tela de inicialização |
+
+## Estrutura
+
 | Caminho | Conteúdo |
 |---|---|
 | `config/alpendre.env` | versão do Alpendre, ISO do Mint de partida e o sha256 dela |
