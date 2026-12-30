@@ -23,7 +23,7 @@ Sistema
 - Instalador do Mint (live-installer). Calamares fica como plano B.
 - Sessão ao vivo: usuário alpendreos, senha alpendreos, nome "Alpendre OS", como nas outras versões. A tela não se tranca sozinha no pendrive, para não pedir senha no meio da instalação (26/12/2026). O atalho do instalador do Mint vai sempre para /home/mint/Desktop: quem o põe na área de trabalho é o Alpendre (hook 0850).
 - Atualizações pelo Gerenciador de Atualizações do Mint.
-- Chrome como navegador padrão; o Firefox é o do Mint (.deb). Sublime como único editor e VLC como único player: saem o xed e o celluloid. A tela de boas-vindas não abre mais, mas o pacote mintwelcome fica: o mint-meta-core depende dele. LibreOffice e Thunderbird ficam.
+- Brave como navegador padrão (no lugar do Google Chrome desde 30/12/2026, porque os termos do Google não deixam distribuí-lo na ISO); o Firefox é o do Mint (.deb). Sublime como único editor e VLC como único player: saem o xed e o celluloid. A tela de boas-vindas não abre mais, mas o pacote mintwelcome fica: o mint-meta-core depende dele. LibreOffice e Thunderbird ficam.
 - Os metapacotes mint-meta-* ficam, porque a troca de versão do Mint os usa. A montagem para se a retirada de um programa for levá-los junto.
 - BTRFS: o instalador do Mint já cria @ e @home, o formato do Timeshift (conferido no código do instalador, 23/12/2026).
 - Idiomas: a ISO traz vários e o instalador tira os que não são o escolhido. A sessão ao vivo abre em português do Brasil.
