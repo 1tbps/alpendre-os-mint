@@ -56,7 +56,7 @@ if [ -e "$CH/etc/resolv.conf" ] || [ -L "$CH/etc/resolv.conf" ]; then mv "$CH/et
 cp /etc/resolv.conf "$CH/etc/resolv.conf"
 printf '#!/bin/sh\nexit 101\n' > "$CH/usr/sbin/policy-rc.d"; chmod +x "$CH/usr/sbin/policy-rc.d"
 
-etapa "2. Repositórios extras (Sublime, Chrome)"
+etapa "2. Repositórios extras (Sublime)"
 cp -r --preserve=mode,timestamps,links "$R/config/includes/etc/apt/." "$CH/etc/apt/"
 mkdir -p "$CH/etc/apt/keyrings" "$CH/usr/share/keyrings"
 # Cada chave só entra se for a esperada (as mesmas dos outros Alpendre)
@@ -70,8 +70,6 @@ chave() {  # chave URL DESTINO IMPRESSAO-DIGITAL...
 }
 chave https://download.sublimetext.com/sublimehq-pub.gpg "$CH/etc/apt/keyrings/sublimehq-pub.asc" \
   1EDDE2CDFC025D17F6DA9EC0ADAE6AD28A8F901A 1B64279675A4299DCFC70858CA464A9A222D23D0 EBC733B78AAB352DC773BF857FE2FA12CF6E38F2
-chave https://dl.google.com/linux/linux_signing_key.pub "$CH/usr/share/keyrings/google-chrome.gpg" \
-  EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
 
 etapa "3. Pacotes"
 no_chroot apt-get update
@@ -90,7 +88,6 @@ if [ -s "$W/tirar.lista" ]; then
 fi
 # shellcheck disable=SC2046
 instalar $(lista "$R/config/pacotes/apps.list" "$E/pacotes.list" "$R/config/pacotes/corporativo.list")
-rm -f "$CH/etc/apt/sources.list.d/google-chrome.list"   # o Chrome cria o próprio arquivo; fica só o nosso
 deb=$("$R/scripts/empacotar-release.sh" "$CH/tmp/alpendre-debs")
 no_chroot dpkg -i "/tmp/alpendre-debs/$(basename "$deb")"
 no_chroot apt-get update
