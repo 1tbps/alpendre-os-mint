@@ -34,3 +34,12 @@ Alpendre OS 27 Arco dev 1, na sessão ao vivo do pendrive (máquina virtual, 192
 
 No GitHub: aba **Actions** > **Montar ISO** > **Run workflow** ("Executar fluxo de trabalho").
 Antes da primeira vez é preciso publicar o `alpendre-release` (**Actions** > **Publicar alpendre-release**).
+
+## Licença
+
+Alpendre OS Project, 2026. O que foi feito para o Alpendre OS neste repositório é software livre, sob a
+[GNU GPL versão 3](LICENSE) ou, se preferir, qualquer versão posterior: qualquer pessoa pode usar,
+estudar, modificar e distribuir; quem distribuir uma versão modificada mantém o código aberto.
+
+Os programas de terceiros que a ISO instala, e as partes de outros projetos usadas aqui, continuam com a
+licença de cada um.
