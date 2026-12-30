@@ -56,7 +56,7 @@ if [ -e "$CH/etc/resolv.conf" ] || [ -L "$CH/etc/resolv.conf" ]; then mv "$CH/et
 cp /etc/resolv.conf "$CH/etc/resolv.conf"
 printf '#!/bin/sh\nexit 101\n' > "$CH/usr/sbin/policy-rc.d"; chmod +x "$CH/usr/sbin/policy-rc.d"
 
-etapa "2. Repositórios extras (Sublime, Brave)"
+etapa "2. Repositórios extras (Sublime)"
 cp -r --preserve=mode,timestamps,links "$R/config/includes/etc/apt/." "$CH/etc/apt/"
 mkdir -p "$CH/etc/apt/keyrings" "$CH/usr/share/keyrings"
 # Cada chave só entra se for a esperada (as mesmas dos outros Alpendre)
@@ -70,9 +70,6 @@ chave() {  # chave URL DESTINO IMPRESSAO-DIGITAL...
 }
 chave https://download.sublimetext.com/sublimehq-pub.gpg "$CH/etc/apt/keyrings/sublimehq-pub.asc" \
   1EDDE2CDFC025D17F6DA9EC0ADAE6AD28A8F901A 1B64279675A4299DCFC70858CA464A9A222D23D0 EBC733B78AAB352DC773BF857FE2FA12CF6E38F2
-# Brave: impressões conferidas em 2026-12-30 (assinam o repositório; as mesmas do pacote brave-keyring)
-chave https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg "$CH/usr/share/keyrings/brave-browser-archive-keyring.gpg" \
-  DBF1A116C220B8C7164F98230686B78420038257 47D32A74E9A9E013A4B4926C68D513D36A73CD96 B2A3DCA350E67256740DF904DE4EC67BE4B0DCA0
 
 etapa "3. Pacotes"
 no_chroot apt-get update
@@ -91,8 +88,6 @@ if [ -s "$W/tirar.lista" ]; then
 fi
 # shellcheck disable=SC2046
 instalar $(lista "$R/config/pacotes/apps.list" "$E/pacotes.list" "$R/config/pacotes/corporativo.list")
-# do Brave fica só o nosso repositório (o pacote herda do Chrome o código que cria outro)
-rm -f "$CH"/etc/apt/sources.list.d/brave-browser.{list,sources}
 deb=$("$R/scripts/empacotar-release.sh" "$CH/tmp/alpendre-debs")
 no_chroot dpkg -i "/tmp/alpendre-debs/$(basename "$deb")"
 no_chroot apt-get update

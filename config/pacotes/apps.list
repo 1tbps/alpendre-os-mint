@@ -1,6 +1,8 @@
 # O que o Alpendre acrescenta ao Linux Mint Cinnamon (o Mint já traz LibreOffice, Thunderbird, Firefox,
 # Timeshift, Flatpak, impressoras e codecs livres)
-brave-browser
+# português do Brasil no Firefox do Mint (menus) e corretor ortográfico, sem depender de internet
+firefox-locale-pt
+hunspell-pt-br
 sublime-text
 vlc
 vlc-l10n
