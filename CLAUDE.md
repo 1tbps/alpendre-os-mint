@@ -14,7 +14,7 @@
     | `MINT_SUITE` adrien + `UBUNTU_SUITE` resolute; APT do Alpendre em `mint-adrien` | a suíte de cada uma |
     | Cinnamon (edição `cinnamon`), sem alpendre-kwin-* e alpendre-kde-tema | KDE; COSMIC no Pop |
     | instalador do Mint (live-installer) | Calamares; instalador do Pop |
-    | `ID=linuxmint`, EFI em `EFI/ubuntu`, entrada "Alpendre OS (Mint)" | `EFI/alpendre` |
+    | `ID=linuxmint`, EFI em `EFI/ubuntu`, entrada "Alpendre OS Floresta" | `EFI/alpendre` |
     | rede como o Mint configura | netplan no Ubuntu e no Pop |
 
   - No fim, diga o que foi aplicado em cada uma e o que não se aplicava (e por quê).
