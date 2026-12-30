@@ -1,12 +1,12 @@
 #!/bin/sh
-# Alpendre OS: a entrada de boot da placa-mãe passa a se chamar "Alpendre OS (Mint)". O instalador do Mint
+# Alpendre OS: a entrada de boot da placa-mãe passa a se chamar "Alpendre OS Floresta". O instalador do Mint
 # grava o GRUB em EFI/ubuntu com a entrada "ubuntu" (o GRUB_DISTRIBUTOR "Ubuntu" precisa continuar: o
 # GRUB assinado procura a configuração nessa pasta).
 # Roda uma vez, no primeiro boot do sistema instalado (alpendre-efi-nome.service); pode ser rodado de novo
 # à mão: sudo /usr/lib/alpendre/efi-nome
 set -eu
 MARCA=/var/lib/alpendre/efi-nome-pronto
-N="Alpendre OS (Mint)"
+N="Alpendre OS Floresta"
 L='\EFI\ubuntu\shimx64.efi'
 feito() { mkdir -p "${MARCA%/*}"; touch "$MARCA"; exit 0; }
 [ -d /sys/firmware/efi/efivars ] || feito          # BIOS: não há o que trocar

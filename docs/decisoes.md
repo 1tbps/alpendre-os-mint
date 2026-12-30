@@ -16,7 +16,7 @@ Base
 Nomes internos do Mint que precisam ficar
 - /etc/linuxmint/info: só o GRUB_TITLE e a DESCRIPTION levam o nome do Alpendre (/usr/lib/alpendre/nome-mint, do alpendre-release, com gatilho do dpkg). RELEASE, CODENAME e EDITION ficam.
 - A classe "linuxmint" no menu do GRUB e o script adjust-grub-title: o instalador confere o GRUB por eles.
-- GRUB_DISTRIBUTOR="Ubuntu": o GRUB assinado procura a configuração em EFI/ubuntu. O nome da entrada na placa-mãe vira "Alpendre OS (Mint)" no primeiro boot do sistema instalado (alpendre-efi-nome.service).
+- GRUB_DISTRIBUTOR="Ubuntu": o GRUB assinado procura a configuração em EFI/ubuntu. O nome da entrada na placa-mãe vira "Alpendre OS Floresta" (escolhido pelo Fernando em 30/12/2026, para não levar a marca do Mint; antes "Alpendre OS (Mint)") no primeiro boot do sistema instalado (alpendre-efi-nome.service).
 - A pasta pool/ da ISO: o instalador tira dela o GRUB e o shim.
 
 Sistema
