@@ -19,7 +19,7 @@ W=${ALPENDRE_WORK:-/alpendre/build}; CH=$W/chroot; IMG=$W/iso; OUT=${ALPENDRE_OU
 NOME="alpendre-os-${ALPENDRE_VERSION//\~/-}-mint-$EDICAO-amd64"
 BASE=${ALPENDRE_VERSION%%~*}; DEV=""
 case "$ALPENDRE_VERSION" in *~dev*) DEV=" dev ${ALPENDRE_VERSION##*~dev}" ;; esac
-NOME_BONITO="Alpendre OS $BASE $ALPENDRE_CODENAME$DEV"        # ex.: Alpendre OS 27 Arco dev 1
+NOME_BONITO="Alpendre OS $ALPENDRE_CODENAME $BASE$DEV"        # ex.: Alpendre OS Floresta 27 dev 1
 CDLABEL="ALPENDRE_OS_MINT_${BASE//./}"
 
 etapa() { echo; echo "=== $(date +%H:%M:%S) $* ==="; }

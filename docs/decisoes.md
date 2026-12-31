@@ -9,7 +9,7 @@ Base
 - Linux Mint 27 "Adrien" Cinnamon = Ubuntu 26.04 LTS (resolute) + o repositório do Mint.
 - É a ISO oficial do Mint remontada (as outras versões do Alpendre são montadas do zero): a montagem baixa a ISO, confere o sha256 de config/alpendre.env, abre o sistema, aplica o Alpendre e fecha uma ISO nova.
 - Boot da ISO igual ao do Mint, BIOS e UEFI, com o shim, o GRUB e o kernel assinados sem alteração.
-- Versão: número do Mint + codinome de portal famoso (27 Arco). Codinomes (decididos em 26/12/2026): portais famosos, um por versão grande, na ordem: Arco (atual), Brandemburgo, Capuana, Elvira, Holsten, Ishtar, Leões, Nigra, Rashomon, Sol, Toledo e Zuweila. O codinome é o mesmo em todas as edições (Ubuntu, Debian, Pop e Mint). Em desenvolvimento: "27 Arco dev N" (pacotes 27~devN).
+- Nome e versão: nome próprio da distribuição + número do Mint (Alpendre OS Floresta 27). Nomes escolhidos pelo Fernando em 31/12/2026: Deserto (Ubuntu), Fogo (Debian), Estrelas (Pop) e Floresta (Mint). O nome é fixo e não muda de uma versão para outra. Substituem o "Arco" e a lista de codinomes de portais famosos (26/12/2026), que deixaram de ser usados. Em desenvolvimento: "Floresta 27 dev N" (pacotes 27~devN).
 - Repositórios: alpendre-os-mint (este), alpendre-componentes e alpendre-os-apt (suíte mint-adrien: comum + o deste).
 - os-release: NAME="Alpendre OS", ID=linuxmint e ID_LIKE="ubuntu debian", para as ferramentas do Mint.
 
